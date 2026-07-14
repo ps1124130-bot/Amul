@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RV Amul Dessert Cafe — Order Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0a1626;
+    --navy-2: #0f1f35;
+    --navy-3: #16283f;
+    --red: #c8202e;
+    --red-dark: #8a121d;
+    --gold: #d4af37;
+    --gold-light: #f2dd9c;
+    --cream: #f6efdd;
+    --white: #ffffff;
+    --green: #2f8a52;
+    --ink: #cfd8e6;
+    --ink-soft: #93a1b8;
+    --radius: 14px;
+    --shadow: 0 20px 50px -20px rgba(0,0,0,.6);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  }
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(200,32,46,.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(212,175,55,.10), transparent 55%),
+      var(--navy);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:'Fraunces', serif; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:rgba(10,22,38,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(212,175,55,.22);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:12px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brandmark{ display:flex; align-items:center; gap:10px; }
+  .brandmark .crest{
+    width:38px;height:38px;border-radius:9px;
+    background:linear-gradient(160deg, var(--red), var(--red-dark));
+    display:flex;align-items:center;justify-content:center;
+    color:var(--white); font-family:'Fraunces',serif; font-weight:700; font-size:19px;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .brandmark .name{ line-height:1.05; }
+  .brandmark .name b{ display:block; font-size:15px; letter-spacing:.02em; color:var(--white); }
+  .brandmark .name span{ display:block; font-size:11px; color:var(--gold-light); letter-spacing:.14em; text-transform:uppercase; }
+
+  .navlinks{ display:flex; gap:22px; font-size:13.5px; }
+  .navlinks a{ text-decoration:none; color:var(--ink-soft); letter-spacing:.02em; transition:color .2s; }
+  .navlinks a:hover{ color:var(--gold-light); }
+  @media (max-width: 760px){ .navlinks{ display:none; } }
+
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--red); color:var(--white); border:none;
+    padding:10px 16px; border-radius:999px; font-family:'Poppins'; font-weight:600; font-size:13.5px;
+    cursor:pointer; box-shadow:0 8px 20px -8px rgba(200,32,46,.7);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .cart-btn:hover{ transform:translateY(-1px); box-shadow:0 10px 24px -8px rgba(200,32,46,.85); }
+  .cart-count{
+    background:var(--white); color:var(--red-dark); font-weight:800; font-size:11.5px;
+    min-width:20px; height:20px; border-radius:999px; display:flex; align-items:center; justify-content:center; padding:0 5px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; overflow:hidden; padding:64px 0 40px; }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-light);
+    font-weight:600; margin-bottom:16px;
+  }
+  .eyebrow .dash{ width:24px; height:1px; background:var(--gold); display:inline-block; }
+
+  .hero h1{
+    font-size:clamp(34px, 5vw, 56px); line-height:1.02; color:var(--white); margin:0 0 6px;
+    font-weight:700;
+  }
+  .hero h1 em{ font-style:normal; color:var(--gold-light); }
+  .hero .sub{
+    font-family:'Fraunces', serif; font-style:italic; font-size:clamp(16px,2vw,19px);
+    color:var(--ink); max-width:520px; margin:14px 0 26px; line-height:1.5;
+  }
+  .hero .sub b{ color:var(--gold-light); font-style:normal; }
+
+  .hero-ctas{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:999px; font-weight:600; font-size:14px; cursor:pointer;
+    border:1px solid transparent; text-decoration:none; transition:transform .15s, box-shadow .15s, background .2s;
+  }
+  .btn-primary{ background:var(--red); color:var(--white); box-shadow:0 10px 24px -10px rgba(200,32,46,.8); }
+  .btn-primary:hover{ transform:translateY(-1px); }
+  .btn-ghost{ background:transparent; border-color:rgba(212,175,55,.5); color:var(--gold-light); }
+  .btn-ghost:hover{ background:rgba(212,175,55,.08); }
+
+  .hero-visual{ position:relative; display:flex; justify-content:center; }
+  .seal{
+    width:230px; height:230px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #17253c, #0a1626 70%);
+    border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: var(--shadow), 0 0 0 8px rgba(212,175,55,.08);
+    position:relative;
+  }
+  .seal svg{ position:absolute; inset:0; animation: spin 22s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .seal-core{
+    position:relative; z-index:2; text-align:center; color:var(--gold-light);
+  }
+  .seal-core .num{ font-family:'Fraunces',serif; font-weight:900; font-size:34px; color:var(--white); line-height:1; }
+  .seal-core .lbl{ font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+  .seal-core .lbl2{ font-size:9.5px; letter-spacing:.08em; color:var(--ink-soft); margin-top:8px; text-transform:uppercase;}
+
+  .pureveg{
+    position:absolute; bottom:-6px; right:calc(50% - 130px);
+    background:var(--navy-2); border:1.5px solid var(--green); border-radius:999px;
+    padding:6px 12px; font-size:11px; font-weight:600; color:var(--green); display:flex; align-items:center; gap:6px;
+  }
+  .pureveg .dot{ width:9px; height:9px; border:1.5px solid var(--green); display:inline-block; position:relative; }
+  .pureveg .dot::after{ content:''; position:absolute; inset:2px; background:var(--green); border-radius:50%; }
+
+  /* ---------- section shell ---------- */
+  .menu-section{ padding:6px 0 34px; }
+  .cat-head{
+    display:flex; align-items:center; gap:12px; margin-bottom:16px;
+  }
+  .cat-icon{
+    width:40px; height:40px; border-radius:10px; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(212,175,55,.35);
+    background:linear-gradient(160deg, rgba(212,175,55,.16), rgba(212,175,55,.03));
+    color:var(--gold-light);
+  }
+  .cat-title{ display:flex; flex-direction:column; }
+  .cat-title h3{ margin:0; font-size:19px; color:var(--white); font-weight:600; letter-spacing:.01em; }
+  .cat-title .price-tag{ font-size:11.5px; color:var(--gold-light); font-family:'Poppins'; letter-spacing:.03em; }
+
+  .card{
+    background:linear-gradient(180deg, var(--navy-3), var(--navy-2));
+    border:1px solid rgba(212,175,55,.16);
+    border-radius:var(--radius);
+    padding:6px 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .item-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:13px 18px; border-bottom:1px dashed rgba(212,175,55,.14);
+  }
+  .item-row:last-child{ border-bottom:none; }
+  .item-info{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .item-name{ font-size:14.5px; color:var(--white); font-weight:500; }
+  .item-note{ font-size:11.5px; color:var(--ink-soft); }
+  .item-right{ display:flex; align-items:center; gap:14px; flex:none; }
+  .item-price{ font-size:14px; color:var(--gold-light); font-weight:600; min-width:56px; text-align:right; }
+
+  .add-btn{
+    background:transparent; border:1px solid rgba(212,175,55,.5); color:var(--gold-light);
+    width:30px; height:30px; border-radius:8px; font-size:17px; font-weight:600; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; transition:.15s;
+  }
+  .add-btn:hover{ background:var(--red); border-color:var(--red); color:var(--white); }
+
+  .qty-box{ display:flex; align-items:center; gap:8px; }
+  .qty-box button{
+    width:26px; height:26px; border-radius:7px; border:1px solid rgba(212,175,55,.4);
+    background:transparent; color:var(--gold-light); cursor:pointer; font-size:14px; line-height:1;
+  }
+  .qty-box button:hover{ background:var(--red); border-color:var(--red); color:var(--white); }
+  .qty-box .n{ min-width:16px; text-align:center; font-weight:600; color:var(--white); font-size:13.5px; }
+
+  .note-badge{
+    display:inline-block; font-size:10.5px; padding:2px 8px; border-radius:999px;
+    background:rgba(47,138,82,.14); color:var(--green); border:1px solid rgba(47,138,82,.35); margin-left:6px;
+  }
+
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  @media (max-width:860px){ .two-col{ grid-template-columns:1fr; } }
+  .three-col{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  @media (max-width:980px){ .three-col{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .three-col{ grid-template-columns:1fr; } }
+
+  .info-line{
+    padding:13px 18px; font-size:12px; color:var(--ink-soft); font-style:italic; border-top:1px dashed rgba(212,175,55,.14);
+  }
+
+  .section-heading-lg{
+    text-align:center; margin:64px 0 30px;
+  }
+  .section-heading-lg .eyebrow{ justify-content:center; display:flex; }
+  .section-heading-lg h2{ font-size:clamp(26px,3.4vw,36px); color:var(--white); margin:0; }
+
+  /* ---------- footer / contact ---------- */
+  .footer{
+    margin-top:60px; padding:44px 0 30px;
+    background:linear-gradient(180deg, transparent, rgba(200,32,46,.06));
+    border-top:1px solid rgba(212,175,55,.2);
+  }
+  .foot-grid{ display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:30px; }
+  @media (max-width:760px){ .foot-grid{ grid-template-columns:1fr; } }
+  .foot-h{ color:var(--gold-light); font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-bottom:12px; font-weight:600; }
+  .foot-p{ font-size:13.5px; color:var(--ink); line-height:1.7; }
+  .foot-links a{ display:block; text-decoration:none; color:var(--ink); font-size:13.5px; margin-bottom:9px; }
+  .foot-links a:hover{ color:var(--gold-light); }
+  .foot-bottom{
+    margin-top:34px; padding-top:18px; border-top:1px solid rgba(212,175,55,.14);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:11.5px; color:var(--ink-soft);
+  }
+
+  /* ---------- cart drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(4,9,17,.6); backdrop-filter:blur(2px);
+    opacity:0; pointer-events:none; transition:opacity .25s; z-index:60;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px, 100%);
+    background:var(--navy-2); border-left:1px solid rgba(212,175,55,.25);
+    transform:translateX(100%); transition:transform .3s ease; z-index:61;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    padding:20px 22px; display:flex; align-items:center; justify-content:space-between;
+    border-bottom:1px solid rgba(212,175,55,.16);
+  }
+  .drawer-head h3{ margin:0; color:var(--white); font-size:19px; }
+  .close-btn{ background:none; border:none; color:var(--ink-soft); font-size:22px; cursor:pointer; line-height:1; }
+  .close-btn:hover{ color:var(--white); }
+
+  .drawer-body{ flex:1; overflow-y:auto; padding:12px 22px; }
+  .empty-cart{ text-align:center; padding:60px 10px; color:var(--ink-soft); }
+  .empty-cart .big{ font-size:38px; margin-bottom:10px; }
+
+  .cart-item{
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding:14px 0; border-bottom:1px dashed rgba(212,175,55,.14);
+  }
+  .cart-item .ci-name{ font-size:13.5px; color:var(--white); }
+  .cart-item .ci-price{ font-size:11.5px; color:var(--ink-soft); }
+  .cart-item .remove{ background:none; border:none; color:#e37373; font-size:12px; cursor:pointer; margin-left:10px; text-decoration:underline; }
+
+  .drawer-form{ padding:16px 22px 0; border-top:1px solid rgba(212,175,55,.16); }
+  .drawer-form label{ font-size:11.5px; color:var(--ink-soft); display:block; margin:10px 0 5px; }
+  .drawer-form input, .drawer-form textarea, .drawer-form select{
+    width:100%; background:var(--navy-3); border:1px solid rgba(212,175,55,.3); color:var(--white);
+    padding:10px 12px; border-radius:9px; font-family:'Poppins'; font-size:13.5px; outline:none;
+  }
+  .drawer-form input:focus, .drawer-form textarea:focus, .drawer-form select:focus{ border-color:var(--gold); }
+  .radio-row{ display:flex; gap:16px; margin-top:6px; }
+  .radio-row label{ display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink); margin:0; }
+
+  .drawer-summary{ padding:16px 22px; border-top:1px solid rgba(212,175,55,.2); }
+  .sum-row{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink); margin-bottom:6px; }
+  .sum-row.total{ font-size:16px; color:var(--white); font-weight:700; margin-top:10px; }
+  .place-order{
+    width:100%; margin-top:14px; padding:14px; border:none; border-radius:11px;
+    background:linear-gradient(160deg,#2fbf5f,#1f8a45); color:var(--white); font-weight:700; font-size:14.5px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px;
+    box-shadow:0 12px 24px -12px rgba(31,138,69,.7);
+  }
+  .place-order:hover{ filter:brightness(1.06); }
+  .place-order:disabled{ opacity:.45; cursor:not-allowed; }
+  .drawer-hint{ font-size:11px; color:var(--ink-soft); text-align:center; margin-top:10px; }
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--navy-3); border:1px solid var(--gold); color:var(--white);
+    padding:12px 20px; border-radius:999px; font-size:13px; opacity:0; pointer-events:none;
+    transition:.25s; z-index:70; box-shadow:var(--shadow);
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  ::-webkit-scrollbar{ width:9px; }
+  ::-webkit-scrollbar-thumb{ background:rgba(212,175,55,.35); border-radius:99px; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= TOP BAR ======= -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brandmark">
+      <div class="crest">A</div>
+      <div class="name"><b>RV Amul Dessert Cafe</b><span>The Taste of India</span></div>
+    </div>
+    <nav class="navlinks">
+      <a href="#shakes">Shakes</a>
+      <a href="#specials">Cafe Specials</a>
+      <a href="#sandwiches">Sandwiches</a>
+      <a href="#icecream">Ice Cream</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</div>
+
+<!-- ======= HERO ======= -->
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dash"></span> Opp. Trillium Mall &middot; Circular Road &middot; Amritsar</div>
+      <h1>Every scoop, shake<br>&amp; snack — made with<br><em>100% Amul goodness.</em></h1>
+      <p class="sub">From classic milkshakes to loaded Bun Chole — <b>everything on this menu is built on Amul.</b> Browse the full menu below, add what you're craving, and send your order straight to our counter on WhatsApp.</p>
+      <div class="hero-ctas">
+        <a href="#shakes" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Browse the menu
+        </a>
+        <a href="https://wa.me/919878624493" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 3.15L3 21"/></svg>
+          Chat with the cafe
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="seal">
+        <svg viewBox="0 0 230 230" aria-hidden="true">
+          <defs><path id="circlePath" d="M115,115 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+          <text font-family="Poppins" font-size="11.2" font-weight="600" letter-spacing="3.5" fill="#f2dd9c">
+            <textPath href="#circlePath" startOffset="0%">MADE WITH 100% AMUL INGREDIENTS &middot; SINCE THE FIRST SCOOP &middot; </textPath>
+          </text>
+        </svg>
+        <div class="seal-core">
+          <div class="num">100%</div>
+          <div class="lbl">Amul</div>
+          <div class="lbl2">Ingredients</div>
+        </div>
+      </div>
+      <div class="pureveg"><span class="dot"></span> 100% Pure Veg</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ======= SHAKES ======= -->
+  <section id="shakes">
+    <div class="section-heading-lg">
+      <div class="eyebrow"><span class="dash"></span> Sip Something Special <span class="dash"></span></div>
+      <h2>Shakes, Three Ways</h2>
+    </div>
+
+    <div class="three-col">
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8l-1 15a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2L8 3z"/><path d="M7 8h10"/><path d="M16 3l2-2"/></svg>
+          </div>
+          <div class="cat-title"><h3>Basic Shakes</h3><span class="price-tag">₹89 each</span></div>
+        </div>
+        <div class="card" id="cat-basic"></div>
+      </div>
+
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.2 21 12 17.27 5.8 21 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          </div>
+          <div class="cat-title"><h3>Signature Shakes</h3><span class="price-tag">₹149 each</span></div>
+        </div>
+        <div class="card" id="cat-signature"></div>
+      </div>
+
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 8-11 0 3 2 5 4 6 2 1.5 3 4 3 6a7 7 0 0 1-8 6z"/></svg>
+          </div>
+          <div class="cat-title"><h3>Healthy Shakes</h3><span class="price-tag">₹169 each</span></div>
+        </div>
+        <div class="card" id="cat-healthy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CAFE SPECIALS + SANDWICHES ======= -->
+  <section id="specials">
+    <div class="section-heading-lg">
+      <div class="eyebrow"><span class="dash"></span> House Favourites <span class="dash"></span></div>
+      <h2>Cafe Specials &amp; Grilled Sandwiches</h2>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11h18M3 11a9 5 0 0 0 18 0M3 11a9 5 0 0 1 18 0M6 16l1 3h10l1-3"/></svg>
+          </div>
+          <div class="cat-title"><h3>Cafe Specials</h3><span class="price-tag">Bun Chole, Bun Pizza &amp; toasts</span></div>
+        </div>
+        <div class="card" id="cat-specials"></div>
+      </div>
+      <div id="sandwiches">
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-6 9 6M4 10h16v3H4zM4 15h16v2H4z"/></svg>
+          </div>
+          <div class="cat-title"><h3>Grilled Sandwiches</h3><span class="price-tag">Toasted to order</span></div>
+        </div>
+        <div class="card" id="cat-sandwiches"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ICE CREAM ======= -->
+  <section id="icecream">
+    <div class="section-heading-lg">
+      <div class="eyebrow"><span class="dash"></span> Straight From The Amul Tub <span class="dash"></span></div>
+      <h2>Amul Ice Cream</h2>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="4"/><circle cx="15" cy="9" r="3.2"/><path d="M6 11l3 10 3-10"/></svg>
+          </div>
+          <div class="cat-title"><h3>Ice Cream Scoops</h3><span class="price-tag">Pick your size</span></div>
+        </div>
+        <div class="card" id="cat-scoops"></div>
+      </div>
+
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3v9a5 5 0 0 0 10 0V3"/><path d="M5 3h14"/><path d="M12 19v2"/></svg>
+          </div>
+          <div class="cat-title"><h3>Sundaes</h3><span class="price-tag">₹119 each</span></div>
+        </div>
+        <div class="card" id="cat-sundaes"></div>
+      </div>
+    </div>
+
+    <div class="three-col" style="margin-top:26px;">
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="3" width="8" height="14" rx="4"/><path d="M12 17v4"/></svg>
+          </div>
+          <div class="cat-title"><h3>Kulfi</h3><span class="price-tag note-badge">Ask at counter</span></div>
+        </div>
+        <div class="card" id="cat-kulfi"></div>
+      </div>
+
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 6-3 12H8L5 9l7-6z"/></svg>
+          </div>
+          <div class="cat-title"><h3>Cones</h3><span class="price-tag note-badge">Ask at counter</span></div>
+        </div>
+        <div class="card" id="cat-cones"></div>
+      </div>
+
+      <div>
+        <div class="cat-head">
+          <div class="cat-icon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9h12l-1.2 9a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 9z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>
+          </div>
+          <div class="cat-title"><h3>Cream Float &amp; Fudge</h3><span class="price-tag">From ₹99</span></div>
+        </div>
+        <div class="card" id="cat-float"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer" id="visit">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-h">RV Amul Dessert Cafe</div>
+      <p class="foot-p">Opp. Trillium Mall, Circular Road, Amritsar.<br>Open daily for shakes, sundaes, scoops &amp; snacks — every item made with 100% Amul ingredients.</p>
+      <p class="foot-p" style="margin-top:14px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f2dd9c" stroke-width="2" style="vertical-align:-2px;margin-right:6px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        9878624493 &nbsp;/&nbsp; 7888494761
+      </p>
+    </div>
+    <div>
+      <div class="foot-h">Explore</div>
+      <div class="foot-links">
+        <a href="#shakes">Shakes Menu</a>
+        <a href="#specials">Cafe Specials</a>
+        <a href="#icecream">Amul Ice Cream</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=RV+Amul+Dessert+Cafe+Opp+Trillium+Mall+Circular+Road+Amritsar" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-h">Order Directly</div>
+      <div class="foot-links">
+        <a href="https://wa.me/919878624493" target="_blank" rel="noopener">WhatsApp: 98786 24493</a>
+        <a href="tel:+919878624493">Call: 98786 24493</a>
+        <a href="tel:+917888494761">Call: 78884 94761</a>
+      </div>
+      <p class="foot-p" style="margin-top:8px;">Reviewed 4.9★ on Google &middot; 100% Pure Veg kitchen.</p>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>100% AMUL INGREDIENTS &middot; 100% AWESOME TASTE</span>
+    <span>&copy; <span id="yr"></span> RV Amul Dessert Cafe</span>
+  </div>
+</footer>
+
+<!-- ======= CART DRAWER ======= -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="drawer-head">
+    <h3>Your Order</h3>
+    <button class="close-btn" onclick="closeCart()" aria-label="Close cart">&times;</button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <!-- filled by JS -->
+  </div>
+
+  <div id="checkoutBlock">
+    <div class="drawer-form">
+      <label for="custName">Your name</label>
+      <input id="custName" type="text" placeholder="Full name">
+      <label for="custPhone">Phone number</label>
+      <input id="custPhone" type="tel" placeholder="10-digit mobile number">
+      <label>Order type</label>
+      <div class="radio-row">
+        <label><input type="radio" name="otype" value="Pickup" checked> Pickup</label>
+        <label><input type="radio" name="otype" value="Delivery"> Delivery</label>
+      </div>
+      <label for="custAddr" id="addrLabel" style="display:none;">Delivery address</label>
+      <textarea id="custAddr" rows="2" placeholder="Address" style="display:none;"></textarea>
+      <label for="custNote">Notes for the cafe (optional)</label>
+      <textarea id="custNote" rows="2" placeholder="e.g. less sugar, extra toppings"></textarea>
+    </div>
+
+    <div class="drawer-summary">
+      <div class="sum-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+      <button class="place-order" id="placeOrderBtn" onclick="sendOrder()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+        Send Order on WhatsApp
+      </button>
+      <div class="drawer-hint">Order goes straight to the cafe's WhatsApp — they'll confirm timing &amp; payment there.</div>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------------- MENU DATA (from the printed menu) ---------------- */
+const MENU = {
+  basic: { price: 89, items: [
+    "Chocolate Milk Shake","Vanilla Milk Shake","Strawberry Milk Shake","Mango Milk Shake (Seasonal)","Cold Coffee Milk Shake"
+  ]},
+  signature: { price: 149, items: [
+    "KitKat Crunch Shake","Oreo Blast Shake","Belgian Chocolate Shake","Brownie Blast Shake","Caramel Crunch Shake","Ferrero Style Shake","Lotus Biscoff Shake"
+  ]},
+  healthy: { price: 169, items: [
+    "Royal Dry Fruit Shake","Badam Protein Shake","Kesar Pista Royal Shake","Dark Chocolate Protein Shake"
+  ]},
+  specials: [
+    { name:"Bun Chole", price:50 },
+    { name:"Bun Pizza", price:100 },
+    { name:"Masala Toast", price:49 },
+    { name:"Cheese Toast", price:69 },
+    { name:"Pizza Toast", price:79 },
+    { name:"Bun Makhan", price:49 },
+  ],
+  sandwiches: [
+    { name:"Veg Sandwich", price:69 },
+    { name:"Veg Cheese Sandwich", price:79 },
+    { name:"Paneer Sandwich", price:89 },
+    { name:"Club Sandwich", price:99 },
+  ],
+  scoops: [
+    { name:"Single Scoop", price:50 },
+    { name:"Double Scoop", price:90 },
+    { name:"Premium Scoop — Regular Flavour", price:70 },
+    { name:"Premium Scoop — Premium Flavour", price:120 },
+  ],
+  sundaes: [
+    { name:"Chocolate Sundae", price:119 },
+    { name:"Strawberry Sundae", price:119 },
+    { name:"Brownie Sundae", price:119 },
+    { name:"Mango Sundae (Seasonal)", price:119 },
+    { name:"Build Your Own Sundae — Standard", price:169, note:"Choose ice cream, toppings & sauces" },
+    { name:"Build Your Own Sundae — Deluxe", price:189, note:"Choose ice cream, toppings & sauces" },
+  ],
+  kulfi: [
+    { name:"Malai Kulfi", price:null },
+    { name:"Kesar Pista Kulfi", price:null },
+    { name:"Rajbhog Kulfi", price:null },
+  ],
+  cones: [
+    { name:"Tricone", price:null },
+    { name:"Choco Crunch Cone", price:null },
+  ],
+  float: [
+    { name:"Cream Float — Vanilla", price:99 },
+    { name:"Cream Float — Chocolate", price:99 },
+    { name:"Hot Chocolate Fudge", price:129, note:"Amul chocolate ice cream + hot fudge" },
+  ]
+};
+
+let idCounter = 1;
+const catalog = {}; // id -> {name, price}
+
+function addToCatalog(name, price){
+  const id = 'i' + (idCounter++);
+  catalog[id] = { name, price };
+  return id;
+}
+
+/* ---------------- RENDER MENU LISTS ---------------- */
+function renderFlatPriceGroup(containerId, groupKey){
+  const g = MENU[groupKey];
+  const el = document.getElementById(containerId);
+  g.items.forEach(name=>{
+    const id = addToCatalog(name, g.price);
+    el.appendChild(rowEl(id, name, g.price));
+  });
+}
+
+function renderItemList(containerId, list, opts={}){
+  const el = document.getElementById(containerId);
+  list.forEach(it=>{
+    if(it.price === null){
+      el.appendChild(infoOnlyRow(it.name));
+    } else {
+      const id = addToCatalog(it.name, it.price);
+      el.appendChild(rowEl(id, it.name, it.price, it.note));
+    }
+  });
+}
+
+function rowEl(id, name, price, note){
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <div class="item-info">
+      <div class="item-name">${name}</div>
+      ${note ? `<div class="item-note">${note}</div>` : ''}
+    </div>
+    <div class="item-right">
+      <div class="item-price">₹${price}</div>
+      <button class="add-btn" aria-label="Add ${name} to cart" data-id="${id}">+</button>
+    </div>
+  `;
+  row.querySelector('.add-btn').addEventListener('click', ()=> addToCart(id));
+  return row;
+}
+
+function infoOnlyRow(name){
+  const row = document.createElement('div');
+  row.className = 'item-row';
+  row.innerHTML = `
+    <div class="item-info">
+      <div class="item-name">${name}</div>
+    </div>
+    <div class="item-right">
+      <span class="note-badge">Ask at counter</span>
+    </div>
+  `;
+  return row;
+}
+
+renderFlatPriceGroup('cat-basic', 'basic');
+renderFlatPriceGroup('cat-signature', 'signature');
+renderFlatPriceGroup('cat-healthy', 'healthy');
+renderItemList('cat-specials', MENU.specials);
+renderItemList('cat-sandwiches', MENU.sandwiches);
+renderItemList('cat-scoops', MENU.scoops);
+renderItemList('cat-sundaes', MENU.sundaes);
+renderItemList('cat-kulfi', MENU.kulfi);
+renderItemList('cat-cones', MENU.cones);
+renderItemList('cat-float', MENU.float);
+
+/* ---------------- CART STATE (in-memory only) ---------------- */
+let cart = {}; // id -> qty
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  showToast(catalog[id].name + ' added');
+}
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+function removeItem(id){
+  delete cart[id];
+  updateCartUI();
+}
+
+function cartCount(){
+  return Object.values(cart).reduce((a,b)=>a+b, 0);
+}
+function cartTotal(){
+  return Object.entries(cart).reduce((sum,[id,qty])=> sum + catalog[id].price*qty, 0);
+}
+
+function updateCartUI(){
+  document.getElementById('cartCount').textContent = cartCount();
+  const body = document.getElementById('drawerBody');
+  const checkoutBlock = document.getElementById('checkoutBlock');
+  const entries = Object.entries(cart);
+
+  if(entries.length === 0){
+    body.innerHTML = `<div class="empty-cart"><div class="big">🛒</div>Your cart is empty.<br>Add something delicious!</div>`;
+    checkoutBlock.style.display = 'none';
+    return;
+  }
+  checkoutBlock.style.display = 'block';
+
+  body.innerHTML = '';
+  entries.forEach(([id, qty])=>{
+    const it = catalog[id];
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <div>
+        <div class="ci-name">${it.name}</div>
+        <div class="ci-price">₹${it.price} × ${qty} = ₹${it.price*qty}</div>
+      </div>
+      <div style="display:flex; align-items:center;">
+        <div class="qty-box">
+          <button aria-label="Decrease quantity">−</button>
+          <span class="n">${qty}</span>
+          <button aria-label="Increase quantity">+</button>
+        </div>
+        <button class="remove">Remove</button>
+      </div>
+    `;
+    const btns = row.querySelectorAll('.qty-box button');
+    btns[0].addEventListener('click', ()=> changeQty(id, -1));
+    btns[1].addEventListener('click', ()=> changeQty(id, 1));
+    row.querySelector('.remove').addEventListener('click', ()=> removeItem(id));
+    body.appendChild(row);
+  });
+
+  document.getElementById('cartTotal').textContent = '₹' + cartTotal();
+}
+
+/* ---------------- DRAWER OPEN/CLOSE ---------------- */
+function openCart(){
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* show/hide delivery address field */
+document.querySelectorAll('input[name="otype"]').forEach(r=>{
+  r.addEventListener('change', ()=>{
+    const isDelivery = document.querySelector('input[name="otype"]:checked').value === 'Delivery';
+    document.getElementById('addrLabel').style.display = isDelivery ? 'block' : 'none';
+    document.getElementById('custAddr').style.display = isDelivery ? 'block' : 'none';
+  });
+});
+
+/* ---------------- TOAST ---------------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 1800);
+}
+
+/* ---------------- SEND ORDER VIA WHATSAPP ---------------- */
+const CAFE_WHATSAPP = "919878624493"; // 98786 24493, India country code prefixed
+
+function sendOrder(){
+  if(cartCount() === 0) return;
+
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const otype = document.querySelector('input[name="otype"]:checked').value;
+  const addr = document.getElementById('custAddr').value.trim();
+  const note = document.getElementById('custNote').value.trim();
+
+  if(!name || !phone){
+    showToast('Please add your name & phone number');
+    return;
+  }
+  if(otype === 'Delivery' && !addr){
+    showToast('Please add a delivery address');
+    return;
+  }
+
+  let msg = `*New Order — RV Amul Dessert Cafe*\n\n`;
+  msg += `*Customer:* ${name}\n*Phone:* ${phone}\n*Order type:* ${otype}\n`;
+  if(otype === 'Delivery') msg += `*Address:* ${addr}\n`;
+  msg += `\n*Items:*\n`;
+  Object.entries(cart).forEach(([id, qty])=>{
+    const it = catalog[id];
+    msg += `• ${it.name} × ${qty} = ₹${it.price*qty}\n`;
+  });
+  msg += `\n*Total: ₹${cartTotal()}*\n`;
+  if(note) msg += `\n*Notes:* ${note}\n`;
+
+  const url = `https://wa.me/${CAFE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+updateCartUI();
+</script>
+
+</body>
+</html>
